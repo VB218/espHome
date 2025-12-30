@@ -1,0 +1,62 @@
+esphome:
+  name: bror-led
+
+esp32:
+  board: esp32doit-devkit-v1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  password: "2004Living!"
+
+#Enable over the air
+ota:
+  - platform: esphome
+    password: "2004Living!"
+    on_begin:
+      then:
+      - logger.log: "OTA Started"
+    on_progress:
+      then:
+      - logger.log:
+          format: "OTA progress %0.1f%%"
+          args: ["x"]
+    on_end:
+      then:
+      - logger.log: "OTA finished"
+
+wifi:
+  ssid: "eduroam"
+  eap:
+    username: "a.j.t.vanbuuren@student.utwente.nl"
+    password: "TryingSince2004!"
+  manual_ip:
+    static_ip: 145.126.94.187
+    gateway: 145.126.88.1
+    subnet: 255.255.248.0
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Led1 Fallback Hotspot"
+    password: "c0r3u9p6Y1g5"
+
+captive_portal:
+light:
+  - platform: esp32_rmt_led_strip
+    id: BrorLED
+    chipset: WS2812
+    pin: GPIO26
+    num_leds: 41
+    rgb_order: GRB
+    name: "LED"
+
+sensor:
+  - platform: wifi_signal
+    name: "wifi signal in dB"
+    id: wifi_signal_db
+    update_interval: 5s
+    entity_category: "diagnostic"

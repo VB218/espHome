@@ -1,0 +1,50 @@
+esphome:
+  name: bookshelf
+
+esp32:
+  board: esp32doit-devkit-v1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  password: "Imposter$yndrome!"
+
+ota:
+  - platform: esphome
+    password: "Imposter$yndrome!"
+
+wifi:
+  ssid: "eduroam"
+  eap:
+    username: "a.j.t.vanbuuren@student.utwente.nl"
+    password: "TryingSince2004!"
+  manual_ip:
+    static_ip: 145.126.92.194
+    gateway: 145.126.88.1
+    subnet: 255.255.248.0
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Bookshelf Fallback Hotspot"
+    password: "MaUCLU0CO8on"
+
+captive_portal:
+light:
+  - platform: esp32_rmt_led_strip
+    id: BookshelfLED
+    chipset: WS2812
+    pin: GPIO26
+    num_leds: 40
+    rgb_order: GRB
+    name: "LED2"
+
+sensor:
+  - platform: wifi_signal
+    name: "wifi signal in dB"
+    id: wifi_signal_db2
+    update_interval: 5s
+    entity_category: "diagnostic"
